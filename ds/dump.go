@@ -1,5 +1,7 @@
 package ds
 
+import "os"
+
 func Ds(values ...any) {
 	client := New()
 
@@ -10,6 +12,11 @@ func Ds(values ...any) {
 		}
 		client.dumpSingle(v)
 	}
+}
+
+func Dsd(values ...any) {
+	Ds(values...)
+	os.Exit(0)
 }
 
 func (c *Client) dumpSingle(value any) {
