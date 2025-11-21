@@ -79,8 +79,8 @@ package main
 
 import "github.com/laradumps/laradumps-go/ds"
 
-func ds(v ...interface{}) {
-    ds.Ds(v...)
+func Ds(v ...interface{}) {
+    Ds.Ds(v...)
 }
 ```
 
@@ -97,7 +97,7 @@ package main
 
 import "fmt"
 
-func ds(v ...interface{}) {
+func Ds(v ...interface{}) {
     fmt.Println(v...) // or empty
 }
 ```
@@ -108,8 +108,8 @@ package main
 func main() {
 	// Calls to ds() will be replaced with fmt.Println() in production mode
 
-	ds("This will only be dumped in development mode")
-	ds(struct{ Name string }{"Luan"})
+	Ds("This will only be dumped in development mode")
+	Ds(struct{ Name string }{"Luan"})
 }
 ```
 * Running in dev mode
