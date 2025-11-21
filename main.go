@@ -18,6 +18,6 @@ func main() {
 			{"Name": "Bob", "Age": 25},
 		},
 	)
-	ds.Screen("New Screen")
+	// ds.Screen("New Screen")
 	ds.Label("Custom Label")
 }
