@@ -32,9 +32,7 @@ func New() *Client {
 			serverURL:  host + "/api/dumps",
 			instanceID: uuid.NewString(),
 			requestID:  uuid.NewString(),
-			httpClient: &http.Client{
-				Timeout: 2 * time.Second,
-			},
+			httpClient: &http.Client{},
 		}
 	})
 
