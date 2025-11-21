@@ -20,19 +20,13 @@ Allows dumping values, JSON, structs, tables, labels, and development-only logs 
 
 ---
 
-### 1. Installation
+## 1. Installation
 
 ```bash
 go get github.com/laradumps/laradumps-go
 ```
 
-### 2. Import:
-
-```go
-import "github.com/laradumps/laradumps-go/ds"
-```
-
-### 3. Basic Usage
+## 2. Basic Usage (Direct)
 
 ```go
 package main
@@ -65,12 +59,19 @@ func main() {
 }
 ```
 
-### Development-only Dumps 
+## 3. Usage in Development Only
 
 To enable LaraDumps only in development, you can use Go build tags.
 This ensures dumps never go to production and no cleanup is required.
 
-**log_dev.go** — active only in dev mode
+---
+
+Development mode:
+
+```bash
+touch log_dev.go
+```
+
 ```go
 //go:build dev
 
@@ -78,12 +79,17 @@ package main
 
 import "github.com/laradumps/laradumps-go/ds"
 
-func log(v ...interface{}) {
+func ds(v ...interface{}) {
     ds.Ds(v...)
 }
 ```
 
-**log_prod.go** — active when NOT in dev mode
+Production mode:
+
+```bash
+touch log_prod.go
+```
+
 ```go
 //go:build !dev
 
@@ -91,11 +97,21 @@ package main
 
 import "fmt"
 
-func log(v ...interface{}) {
-    fmt.Println(v...)
+func ds(v ...interface{}) {
+    fmt.Println(v...) // or empty
 }
 ```
 
+```go
+package main
+
+func main() {
+	// Calls to ds() will be replaced with fmt.Println() in production mode
+
+	ds("This will only be dumped in development mode")
+	ds(struct{ Name string }{"Luan"})
+}
+```
 * Running in dev mode
 ```bash
 go run -tags dev .
@@ -109,7 +125,7 @@ go run .
 ### Credits
 
 - Author: [Luan Freitas](https://github.com/luanfreitasdev)
-- Thanks to all [contributors](http://github.com/laradumps/laradumps/contributors)
+- Thanks to all [contributors](http://github.com/laradumps/laradumps-go/contributors)
 
 ### Licence
 
