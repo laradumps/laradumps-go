@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://github.com/laradumps/laradumps/blob/ac0ed16a2f650a6c0399877720cf4ebd10c1c4ba/art/logo.png" height="128" alt="" />
+  <img src="https://raw.githubusercontent.com/laradumps/laradumps-core/5.x/art/logo.png" height="128" alt="" />
 </p>
 <h1 align="center">LaraDumps</h1>
 <div align="center">
