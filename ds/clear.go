@@ -2,10 +2,8 @@ package ds
 
 func Clear() {
 	client := New()
-
-	data := map[string]any{
-		"clear": map[string]any{},
-	}
-
-	client.send("clear", data)
+	client.sendItems([]pendingItem{{
+		itemType: "clear",
+		body:     map[string]any{},
+	}}, nil)
 }
